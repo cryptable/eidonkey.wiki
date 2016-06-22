@@ -1,0 +1,6 @@
+# Security
+The SSL Keys will be created on-the-fly by the HTTPS-Server. There will be 2 key pairs generated, a Certification Authority keys and a SSL Keys. The CA key pair will generate a self-signed Root certificate. The SSL public key is signed by a Certification Authority Certificate with the common name set to "localhost". The private key if the CA will be thrown away. The private key of the SSL-Server will be kept in memory of the Administrator account. The CA certificate will be pushed in different certificate truststores of the OS, Browsers.
+
+The system exists out 2 processes, a process running under administrator privileges which is able to push the certificates into the truststores of the OS. This process is combined with the HTTPS Server. 
+The second process runs under the local user account and provides the user interface to demand the PIN dialog and show the data which is going to be signed. The 2 processes communicate through Inter Process Communication technology.
+The HTTPS-Server will verify if the correct partner process is being used for PIN dialog by using process id and verify the registered hash in its directory.
