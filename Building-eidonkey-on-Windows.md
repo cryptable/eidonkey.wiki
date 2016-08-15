@@ -1,4 +1,4 @@
-Thanks to Windows where I lose complete control from the Pincode Application, I needed to perform some interprocess communication.
+Thanks to Windows where I lose complete control from the Pincode Application, I needed to perform some interprocess communication. For this I chose nanomsg, because it seemed to be well intergrated into Rust and all platforms.
 
 Installation of needed package
 ==============================
