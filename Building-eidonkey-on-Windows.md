@@ -107,3 +107,13 @@ cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=<common>
 cmake --build . --config Release --target install
 ```
+
+pincode
+-------
+
+The pincode dialog is a GUI application based on wxWidgets. It is a C++ application, which is completely standalone.
+
+eidonkey
+--------
+
+This is the http-service, which talks to the eId card. It uses the pincode application to demand the user for the pincode. The communication between the pincode app is one-way and uses nanomsg framework.
