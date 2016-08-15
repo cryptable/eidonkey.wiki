@@ -104,7 +104,7 @@ git clone https://github.com/nanomsg/nanomsg.git
 cd nanomsg-1.0.0
 mkdir build
 cd build
-cmake .. -DCMAKE_INSTALL_PREFIX=<common>
+cmake -G "Visual Studio 14 2015 Win64" .. -DCMAKE_INSTALL_PREFIX=<common>
 cmake --build . --config Release --target install
 ```
 
