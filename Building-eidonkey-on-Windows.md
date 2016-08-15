@@ -1,5 +1,6 @@
 Installation of needed package
 ==============================
+
 Visual Studio 2015 Community for C++
 ------------------------------------
 You need a C++ compiler for Rust to compile to the binaries and other packages, like openssl, wxwidgets and nanomsg.
@@ -21,9 +22,26 @@ if(WIN32)
 	set(wxWidgets_ROOT_DIR C:/wxwidgets-3.1.0)
 endif()
 ```
+CMake is also needed to build the nanomsg package for IPC between the pincode dialog and the service.
 
 openssl 1.0.2h (optionally)
 ---------------------------
+You can also install the openssl from the binaries. OpenSSL will be needed for Rust-openssl.
 
 Compiling of needed packages
 ============================
+
+rust-openssl
+------------
+You need to get rust-openssl from the fork of eidonkey. There is a change in it to setup a CA and SSL certificate signed by the CA. You perform a git clone of the rust-openssl in the same directory where you will git clone eidonkey. This is because eidonkey has a fixed link to rust-openssl. This is hopefully temporary ;-).
+Rust-openssl uses the OPENSSL_INCLUDE_DIR and OPENSSL_LIB_DIR environment variables to find the include files an library files of openssl.
+Probably you have to rename the libeay32.lib to eay32.lib and libssl32.lib to ssl32.lib so rust-openssl are able to find the libraries. (It is multiplatform and comes from MacOS and Linux development)
+After the configuration, you can build it like:
+```
+cargo build
+```
+nanomsg
+-------
+
+Nanomsg was chosen as an IPC which is multiplatform. This provides the communication between the pincode dialog and the service.
+nanomsg is build
