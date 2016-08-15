@@ -1,3 +1,5 @@
+Thanks to Windows where I lose complete control from the Pincode Application, I needed to perform some interprocess communication.
+
 Installation of needed package
 ==============================
 This explains the 64-bit compilation of eidonkey for Windows. For a 32bit version you need probably change the 64 to 32b but do use the provided documentation of the packages.
