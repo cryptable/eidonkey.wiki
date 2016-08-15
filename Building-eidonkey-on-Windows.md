@@ -50,7 +50,8 @@ We call this path the <common> directory. As common directory you could use:
 ```
 C:\Users\<your username>\workspace\common
 ```
-You need to setp
+I have a workspace directory where I work from and perform the git clone commands. It is only important that the sources of the patched rust-openssl and eidonkey are on the same level. Eidonkey replaces the official rust-openssl with the patched one to support CAs.
+
 openssl
 -------
 You can also build openssl yourself on Windows, but you have to install ActivePerl first to execute the build script. Download the source and execute following command in the openssl directory:
