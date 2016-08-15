@@ -105,6 +105,5 @@ cd nanomsg-1.0.0
 mkdir build
 cd build
 cmake .. -DCMAKE_INSTALL_PREFIX=<common>
-cmake --build . --config Release
-cmake --build . --target install
+cmake --build . --config Release --target install
 ```
