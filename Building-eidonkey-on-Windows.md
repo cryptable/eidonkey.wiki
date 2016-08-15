@@ -59,7 +59,7 @@ openssl
 You can also build openssl yourself on Windows, but you have to install ActivePerl first to execute the build script. Download the source and execute following command in the openssl directory:
 ```
 "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\vcvarsall.bat" amd64
-perl Configure VC-WIN64 --prefix=<common>\openssl
+perl Configure VC-WIN64 --prefix=<common>
 ms\do_win64a
 nmake -f ms\ntdll.mak
 cd out32dll
@@ -100,5 +100,11 @@ nanomsg
 Nanomsg was chosen as an IPC which is multiplatform. This provides the communication between the pincode dialog and the service.
 nanomsg is build using cmake.
 ```
-git clone https://github.com/ddt-tdd/rust-openssl.git
+git clone https://github.com/nanomsg/nanomsg.git
+cd nanomsg-1.0.0
+mkdir build
+cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=<common>
+cmake --build . --config Release
+cmake --build . --target install
 ```
