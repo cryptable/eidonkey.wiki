@@ -28,8 +28,24 @@ openssl 1.0.2h (optionally)
 ---------------------------
 You can also install the openssl from the binaries. OpenSSL will be needed for Rust-openssl.
 
+ActivePerl (optionally)
+-----------------------
+When you want to build openssl you need activePerl to execute the configuration script. (It will be time openssl starts using cmake ;-))
+
 Compiling of needed packages
 ============================
+When you compile all packages yourself (except cmake, rust, activeperl and Visual Studio), it is advisable (certainly on Windows) to choose a path to install the include file, libraries and binaries.
+We call this path the <common> directory. As common directory you could use:
+```
+C:\Users\<your username>\workspace\common
+```
+
+openssl
+-------
+You can also build openssl yourself on Windows, but you have to install ActivePerl first to execute the build script. Download the source and execute following command in the openssl directory:
+```
+perl Configure VC-WIN64 --prefix=<common>\openssl
+```
 
 rust-openssl
 ------------
@@ -44,4 +60,4 @@ nanomsg
 -------
 
 Nanomsg was chosen as an IPC which is multiplatform. This provides the communication between the pincode dialog and the service.
-nanomsg is build
+nanomsg is build using cmake.
